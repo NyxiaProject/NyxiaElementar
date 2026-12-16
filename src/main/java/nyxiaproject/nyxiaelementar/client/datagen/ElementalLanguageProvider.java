@@ -20,7 +20,10 @@ package nyxiaproject.nyxiaelementar.client.datagen;
 
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
+import nyxiaproject.nyxiaelementar.common.CreativeInventoryTabs;
+import nyxiaproject.nyxiaelementar.common.ElementalSlots;
 import nyxiaproject.nyxiaelementar.common.ItemsRegistries;
+import nyxiaproject.nyxiaelementar.common.items.ElementalAttributes;
 
 public class ElementalLanguageProvider extends LanguageProvider {
     public ElementalLanguageProvider(PackOutput output, String modid, String locale) {
@@ -31,6 +34,12 @@ public class ElementalLanguageProvider extends LanguageProvider {
     protected void addTranslations() {
         for(ItemsRegistries item:ItemsRegistries.values()){
             this.addItem(item.registry,item.TRANSLATABLE_PT_BR);
+        }
+        for(ElementalAttributes attribute:ElementalAttributes.values()){
+            this.add("attribute." + attribute.ATTRIBUTE.getId().toLanguageKey(),attribute.NAME_PTBR);
+        }
+        for(CreativeInventoryTabs tab:CreativeInventoryTabs.values()){
+            this.add(tab.TRANSLATABLE,tab.NAME_PTBR);
         }
     }
 }

@@ -8,3 +8,4 @@ build
 gradle
 *.iml
 build.sh
+src/generated

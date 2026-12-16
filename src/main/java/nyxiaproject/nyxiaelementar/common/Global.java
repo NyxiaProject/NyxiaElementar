@@ -26,13 +26,6 @@ public class Global {
         LOGGER.error(message);
     }
     public static void registers(IEventBus eventBus){
-        //registro de data components
-        //registro de items
-        ItemsRegistries.register(eventBus);
-        //registro de creative tabs
-        //?
-        //registro de atributos
-        ElementalAttributes.registers(eventBus);
     }
     private static void gatherData(final GatherDataEvent.Server event) {
         DataGenerator generator = event.getGenerator();

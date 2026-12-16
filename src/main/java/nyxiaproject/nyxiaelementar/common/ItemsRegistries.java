@@ -18,6 +18,7 @@
 
 package nyxiaproject.nyxiaelementar.common;
 
+import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -27,9 +28,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import nyxiaproject.nyxiaelementar.common.items.ElementalStoneItem;
 import nyxiaproject.nyxiaelementar.common.items.ItemAttributes;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.type.capability.ICurioItem;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -51,6 +55,10 @@ public enum ItemsRegistries {
         this.SUPPLIER_PROPERTIES = propertiesSupplier;
         this.TRANSLATABLE_PT_BR = translatablePtBr;
     }
+    public boolean isCuriosItem(){
+        return this.SUPPLIER_ITEM instanceof ICurioItem;
+    }
+
     public static ItemsRegistries findItem(ItemStack itemStack){
         for(ItemsRegistries itemsRegistries:values()){
             if(itemStack.is(itemsRegistries.registry.asItem())){
@@ -86,6 +94,13 @@ public enum ItemsRegistries {
             }
         }
         return null;
+    }
+    public static List<ItemStack> getItems(){
+        List<ItemStack> itemStack = new ArrayList<>();
+        for(ItemsRegistries itemsRegistries:ItemsRegistries.values()){
+            itemStack.add(itemsRegistries.registry.toStack());
+        }
+        return itemStack;
     }
     public static int findSlotIndex(ICurioStacksHandler stacksHandler, Item targetItem) {
         if (stacksHandler == null) {

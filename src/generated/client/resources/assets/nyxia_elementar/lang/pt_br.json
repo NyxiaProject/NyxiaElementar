@@ -1,3 +1,6 @@
 {
-  "item.nyxia_elementar.elemental_stone": "Pedra Elemental"
+  "attribute.nyxia_elementar.energy": "Energia de Mana",
+  "attribute.nyxia_elementar.max_energy": "Máximo de Mana",
+  "item.nyxia_elementar.elemental_stone": "Pedra Elemental",
+  "itemGroup.nyxia_elementar.mystical": "Misticos"
 }

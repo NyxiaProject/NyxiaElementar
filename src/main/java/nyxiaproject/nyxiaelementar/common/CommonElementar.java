@@ -17,8 +17,16 @@ import static nyxiaproject.nyxiaelementar.common.Global.MOD_ID;
 public class CommonElementar {
     public CommonElementar(IEventBus eventBus, ModContainer modContainer){
         Global.info("common iniciado");
+        //registro de data components
+        //registro de items
+        ItemsRegistries.register(eventBus);
+        //registro de creative tabs
+        CreativeInventoryTabs.register(eventBus);
+
+        //?
+        //registro de atributos
+        ElementalAttributes.registers(eventBus);
         Global.commonDatagen(eventBus);
-        Global.registers(eventBus);
     }
 
 }

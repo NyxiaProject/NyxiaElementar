@@ -34,8 +34,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 @EventBusSubscriber(modid = Global.MOD_ID)
 public enum ElementalAttributes {
-    ENERGY(0,0),
-    MAX_ENERGY(0,0);
+    ENERGY(0,0,"Energia de Mana"),
+    MAX_ENERGY(0,0,"Máximo de Mana");
 
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(Registries.ATTRIBUTE,Global.MOD_ID);
 
@@ -43,11 +43,13 @@ public enum ElementalAttributes {
     public final double value;
     public final double valueMin;
     public final double valueMax;
+    public final String NAME_PTBR;
 
-    ElementalAttributes(double value,double valueMin){
+    ElementalAttributes(double value,double valueMin,String namePtBr){
         this.value = value;
         this.valueMin = valueMin;
         this.valueMax = 1_000_000_0D;
+        this.NAME_PTBR = namePtBr;
     }
     public void register(IEventBus event){
         String name = this.name().toLowerCase();

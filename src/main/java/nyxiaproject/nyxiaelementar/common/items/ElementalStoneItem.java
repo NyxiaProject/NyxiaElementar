@@ -18,31 +18,32 @@
 
 package nyxiaproject.nyxiaelementar.common.items;
 
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import nyxiaproject.nyxiaelementar.common.ElementalSlots;
 import top.theillusivec4.curios.api.CurioAttributeModifiers;
 import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.function.Supplier;
 
-public class ElementalStoneItem extends Item{
+public class ElementalStoneItem extends ItemCurios {
     public static final Supplier<Properties> PROPERTIES = () ->
             new Item.Properties()
                     .rarity(Rarity.EPIC)
                     .stacksTo(1);
-
+    public final int maxHealthAdd = 92;
     public ElementalStoneItem(Properties properties) {
         super(properties);
-    }
-    public ItemAttributes getAttributeModifier(){
-        return ItemAttributes.of()
-                .addAttribute(ElementalAttributes.MAX_ENERGY.ATTRIBUTE,1000);
+        this.setCurioSlot(ElementalSlots.ELEMENTAL);
     }
 
     @Override
     public CurioAttributeModifiers getDefaultCurioAttributeModifiers(ItemStack stack) {
-        return this.getAttributeModifier().build();
+        return ItemAttributes.of()
+                .addAttribute(ElementalAttributes.MAX_ENERGY.ATTRIBUTE,1000).build();
     }
     @Override
     public boolean canUnequip(SlotContext slotContext, ItemStack stack){

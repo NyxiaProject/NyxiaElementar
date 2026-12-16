@@ -19,6 +19,7 @@
 package nyxiaproject.nyxiaelementar.server.datagen;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -26,6 +27,8 @@ import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import nyxiaproject.nyxiaelementar.common.ItemsRegistries;
 import nyxiaproject.nyxiaelementar.common.datagen.CuriosDatagenProvider;
+import nyxiaproject.nyxiaelementar.server.ServerElementar;
+import nyxiaproject.nyxiaelementar.server.tags.TagBuilder;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -36,15 +39,12 @@ public class ElementalItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        // Crie a Tag apontando para o namespace do Curios ("curios") e o nome do seu slot (ex: "mana_ring")
-        TagKey<Item> curioSlotTag = TagKey.create(
-                net.minecraft.core.registries.Registries.ITEM,
-                Identifier.fromNamespaceAndPath("curios", CuriosDatagenProvider.SLOT_MANA_ELEMENTAL)
-        );
 
         // Adiciona a mana_stone dentro da tag do slot do Curios
-        for(ItemsRegistries item:ItemsRegistries.values()){
-            this.tag(curioSlotTag).add(item.registry.key());
+        for(TagBuilder<Item> tagBuilder: ServerElementar.tagBuilders()){
+            tagBuilder.iterator(itemsRegistries -> {
+                this.tag(tagBuilder.tagKey()).add(itemsRegistries.registry.key());
+            });
         }
     }
 }

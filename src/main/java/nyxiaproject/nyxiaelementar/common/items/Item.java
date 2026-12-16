@@ -18,9 +18,7 @@
 
 package nyxiaproject.nyxiaelementar.common.items;
 
-import top.theillusivec4.curios.api.type.capability.ICurioItem;
-
-public abstract class Item extends net.minecraft.world.item.Item implements ICurioItem {
+public abstract class Item extends net.minecraft.world.item.Item {
 
     public Item(Properties properties) {
         super(properties);

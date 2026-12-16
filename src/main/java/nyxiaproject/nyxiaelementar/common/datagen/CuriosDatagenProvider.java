@@ -21,6 +21,7 @@ package nyxiaproject.nyxiaelementar.common.datagen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import nyxiaproject.nyxiaelementar.common.ElementalSlots;
 import nyxiaproject.nyxiaelementar.common.Global;
 import top.theillusivec4.curios.api.CuriosDataProvider;
 import top.theillusivec4.curios.api.common.DropRule;
@@ -37,14 +38,16 @@ public class CuriosDatagenProvider extends CuriosDataProvider {
 
     @Override
     public void generate(HolderLookup.Provider registries) {
-        this.createSlot(SLOT_MANA_ELEMENTAL)
-                .size(1)
-                .order(10)
-                .dropRule(DropRule.ALWAYS_KEEP)
-                .icon(Identifier.fromNamespaceAndPath(Global.MOD_ID,"slot/"+ SLOT_MANA_ELEMENTAL));
+        for (ElementalSlots slot : ElementalSlots.values()) {
+            this.createSlot(slot.ID)
+                    .size(1)
+                    .order(slot.ORDER)
+                    .dropRule(slot.DROOP)
+                    .icon(Identifier.fromNamespaceAndPath(Global.MOD_ID, "slot/" + slot.ID));
 
-        this.createEntities("mana_entities")
-                .addPlayer()
-                .addSlots(SLOT_MANA_ELEMENTAL);
+            this.createEntities(slot.ID)
+                    .addPlayer()
+                    .addSlots(slot.ID);
+        }
     }
 }
