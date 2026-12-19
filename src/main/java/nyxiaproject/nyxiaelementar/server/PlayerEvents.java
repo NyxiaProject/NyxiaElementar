@@ -19,6 +19,7 @@
 package nyxiaproject.nyxiaelementar.server;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -27,6 +28,7 @@ import net.minecraft.world.food.FoodData;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import nyxiaproject.nyxiaelementar.common.Global;
 import nyxiaproject.nyxiaelementar.common.items.ElementalAttributes;
@@ -34,15 +36,27 @@ import nyxiaproject.nyxiaelementar.common.items.ElementalAttributes;
 @EventBusSubscriber(modid = Global.MOD_ID)
 public class PlayerEvents {
     @SubscribeEvent
+    public static void onPlayerDeath(LivingDeathEvent event){
+        if(event.getEntity() instanceof ServerPlayer player) {
+            ServerElementar.ABILITIES.onPlayerDeath(player,event);
+        }
+    }
+    @SubscribeEvent
     public static void onPlayerTickPost(PlayerTickEvent.Post event) {
+
         Player player = event.getEntity();
 
         // Roda apenas no servidor para evitar dessincronização
         if (player.level().isClientSide()) {
             return;
         }
-        AttributeInstance energy_attr = player.getAttribute(ElementalAttributes.ENERGY.ATTRIBUTE);
-        AttributeInstance max_energy_attr = player.getAttribute(ElementalAttributes.MAX_ENERGY.ATTRIBUTE);
+        if(ServerElementar.ABILITIES.isEquipped(player)) {
+            ServerElementar.ABILITIES.tick((ServerPlayer) player);
+            ServerElementar.PARTICLES.tick((ServerPlayer) player);
+        }
+
+        AttributeInstance energy_attr = player.getAttribute(ElementalAttributes.ENERGY.attribute());
+        AttributeInstance max_energy_attr = player.getAttribute(ElementalAttributes.MAX_ENERGY.attribute());
 
         double max_energy = max_energy_attr != null ? max_energy_attr.getValue() : 16.0;
         double energy = energy_attr != null ? energy_attr.getValue() : 0.0;
@@ -88,6 +102,7 @@ public class PlayerEvents {
                 addEnergy(player,max_energy * 0.01);
             }
         }
+
     }
     private static boolean canRegenFromFood(Player player) {
         if (player.isDeadOrDying() || player.isCreative() || player.isSpectator()) {
@@ -105,8 +120,9 @@ public class PlayerEvents {
     }
 
     private static void addEnergy(Player player, double amount) {
-        AttributeInstance maxEnergyAttr = player.getAttribute(ElementalAttributes.MAX_ENERGY.ATTRIBUTE);
-        AttributeInstance energyAttr = player.getAttribute(ElementalAttributes.ENERGY.ATTRIBUTE);
+
+        AttributeInstance maxEnergyAttr = player.getAttribute(ElementalAttributes.MAX_ENERGY.attribute());
+        AttributeInstance energyAttr = player.getAttribute(ElementalAttributes.ENERGY.attribute());
 
         if (maxEnergyAttr == null || energyAttr == null) {
             return;

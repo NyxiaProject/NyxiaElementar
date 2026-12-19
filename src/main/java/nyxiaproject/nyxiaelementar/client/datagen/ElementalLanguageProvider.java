@@ -32,11 +32,13 @@ public class ElementalLanguageProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
+        this.add("advancement.nyxia_elementar.craft_elemental_stone.title","Poderes mágicos");
+        this.add("advancement.nyxia_elementar.craft_elemental_stone.description","Fabrique sua primeira Pedra Elemental numa bancada de trabalho");
         for(ItemsRegistries item:ItemsRegistries.values()){
             this.addItem(item.registry,item.TRANSLATABLE_PT_BR);
         }
         for(ElementalAttributes attribute:ElementalAttributes.values()){
-            this.add("attribute." + attribute.ATTRIBUTE.getId().toLanguageKey(),attribute.NAME_PTBR);
+            this.add("attribute." + attribute.attribute().getId().toLanguageKey(),attribute.NAME_PTBR);
         }
         for(CreativeInventoryTabs tab:CreativeInventoryTabs.values()){
             this.add(tab.TRANSLATABLE,tab.NAME_PTBR);

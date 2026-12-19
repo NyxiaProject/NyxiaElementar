@@ -30,7 +30,9 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import nyxiaproject.nyxiaelementar.client.ClientElementar;
 import nyxiaproject.nyxiaelementar.client.WingDataTickets;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.client.ICurioRenderer;
@@ -54,9 +56,11 @@ public class WingCurioRenderer implements ICurioRenderer {
         if (stack.isEmpty() || renderState == null) {
             return;
         }
+
         LivingEntity entity = slotContext.entity();
+        Player player = (Player) entity;
         boolean is_moving = entity.getSpeed() > 0.1F;
-        boolean is_fly    = entity.isFallFlying();
+        boolean is_fly    = ClientElementar.ABILITIES.isFly(player);
         boolean is_idle   = !(is_moving && is_fly);
         geoRenderer.setCacheState(WingDataTickets.IS_MOVING,is_moving);
         geoRenderer.setCacheState(WingDataTickets.IS_FLY,is_fly);

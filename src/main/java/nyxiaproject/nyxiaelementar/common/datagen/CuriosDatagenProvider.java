@@ -29,7 +29,6 @@ import top.theillusivec4.curios.api.common.DropRule;
 import java.util.concurrent.CompletableFuture;
 
 public class CuriosDatagenProvider extends CuriosDataProvider {
-    public static final String SLOT_MANA_ELEMENTAL = "elemental";
 
     public CuriosDatagenProvider(String modId, PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(modId, output, registries);

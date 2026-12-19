@@ -86,9 +86,9 @@ public enum ItemsRegistries {
                 })
                 .orElse(null);
     }
-    public static ItemStack getItemCurios(Player player,String slotId){
+    public static ItemStack getItemCurios(Player player,ElementalSlots elementalSlot){
         for(ItemsRegistries itemsRegistries:values()){
-            ItemStack itemStack = getItemCurios(player,itemsRegistries.registry.get(),slotId);
+            ItemStack itemStack = getItemCurios(player,itemsRegistries.registry.get(),elementalSlot.ID);
             if(itemStack != null){
                 return itemStack;
             }

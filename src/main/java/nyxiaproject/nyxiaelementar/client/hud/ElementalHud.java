@@ -141,8 +141,8 @@ public class ElementalHud {
         if(isHiddenHud(mc,player)){
             return;
         }
-        double attr_energy = player.getAttributeValue(ElementalAttributes.ENERGY.ATTRIBUTE);
-        double attr_max_energy = player.getAttributeValue(ElementalAttributes.MAX_ENERGY.ATTRIBUTE);
+        double attr_energy = player.getAttributeValue(ElementalAttributes.ENERGY.attribute());
+        double attr_max_energy = player.getAttributeValue(ElementalAttributes.MAX_ENERGY.attribute());
 
         //se o valor for zero
         if(attr_energy == 0 && attr_max_energy == 0){
